@@ -13,9 +13,23 @@ namespace ToolbarManager.App
         protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
+            _trayIconService.ExitRequested += OnExitRequested;
             _trayIconService.Initialize();
 
         }
+
+        protected override void OnExit(ExitEventArgs e)
+        {
+            _trayIconService.Dispose();
+
+            base.OnExit(e);
+        }
+
+        private void OnExitRequested(object? sender, EventArgs e)
+        {
+            Current.Shutdown();
+        }
+
     }
 
 }

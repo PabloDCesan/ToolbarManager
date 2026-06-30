@@ -70,3 +70,30 @@ No modificar la barra de tareas de Windows.
 Toolbar Manager utilizará ventanas WPF independientes, sin bordes, posicionadas sobre el Working Area del escritorio.
 
 Esto evita depender de implementaciones internas de Explorer y mejora la compatibilidad con futuras versiones de Windows.
+
+---
+
+## ADR-007
+
+### Menú contextual del área de notificación
+
+El menú contextual será minimalista y contendrá únicamente las acciones de uso frecuente.
+
+Estructura:
+
+- Mostrar Toolbar / Ocultar Toolbar (incluido cambio dinámico según el estado)
+- Auto Hide (opción con check)
+- Separador
+- Configuración...
+- Separador
+- Salir
+
+Decisiones:
+
+- El icono del área de notificación mostrará "Toolbar Manager" al pasar el cursor.
+- El menú no tendrá un título propio.
+- "Iniciar con Windows" formará parte de la ventana de Configuración y no del menú contextual.
+- Solo podrá existir una única ventana de Configuración al mismo tiempo.
+- Click izquierdo: sin acción.
+- Click derecho: abre el menú contextual.
+- Doble click izquierdo: abre la ventana de Configuración.
